@@ -1,0 +1,26 @@
+{
+  "landscape": {
+    "width": 1600,
+    "height": 1000,
+    "world": {
+      "x": 531,
+      "y": 819
+    },
+    "character": {
+      "x": 1123,
+      "y": 869
+    }
+  },
+  "portrait": {
+    "width": 780,
+    "height": 1600,
+    "world": {
+      "x": 274,
+      "y": 1019
+    },
+    "character": {
+      "x": 571,
+      "y": 1247
+    }
+  }
+}

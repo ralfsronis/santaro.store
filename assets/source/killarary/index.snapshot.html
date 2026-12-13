@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KILLA RARY — Graffiti · Rīga, Latvia</title>
+<meta name="description" content="Killa Rary (Yes Name) — active street artist and graffiti painter based in Latvia. Murals, festival battles, and public projects like a youth-focused library mural in Gulbene." />
+<meta name="keywords" content="graffiti artist Latvia, mural artist Riga, car graffiti art, drift car livery wrap, BMW graffiti car, custom car graffiti wrap, canvas street art, live painting commission" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://killarary.com/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Killa Rary" />
+<meta property="og:title" content="Killa Rary — Graffiti Artist, Rīga, Latvia" />
+<meta property="og:description" content="Walls, cars, canvas — any surface, any size. Murals, drift car liveries and canvas art from Latvia." />
+<meta property="og:url" content="https://killarary.com/" />
+<meta property="og:image" content="https://killarary.com/images/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="lv_LV" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Killa Rary — Graffiti Artist, Rīga, Latvia" />
+<meta name="twitter:description" content="Walls, cars, canvas — any surface, any size. Murals, drift car liveries and canvas art from Latvia." />
+<meta name="twitter:image" content="https://killarary.com/images/og-image.jpg" />
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='55' r='34' fill='%23ff3417'/%3E%3Ccircle cx='38' cy='42' r='7' fill='%23faf9f6' opacity='0.85'/%3E%3C/svg%3E" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Killa Rary",
+  "alternateName": "Yes Name",
+  "url": "https://killarary.com/",
+  "image": "https://killarary.com/images/og-image.jpg",
+  "jobTitle": "Graffiti Artist",
+  "description": "Killa Rary (Yes Name) is an active street artist and graffiti painter based in Latvia. Known for participating in local urban art events, festival battles, and public murals, such as a youth-focused library graffiti project in Gulbene.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Rīga",
+    "addressCountry": "LV"
+  },
+  "sameAs": ["https://www.instagram.com/killa.rary/"],
+  "knowsAbout": ["Murals", "Spray paint", "Automotive art", "Car livery graffiti", "Drift car art", "Canvas art", "Live painting", "Street art", "Community mural projects"]
+}
+</script>
+
+<!-- Theme is resolved before the first paint so there is no white flash at
+     night and no dark flash by day. Mode is one of auto | light | dark;
+     "auto" follows the visitor's own clock (day 07:00–18:59, night otherwise). -->
+<script>
+(function () {
+  var KEY = 'krTheme';
+  var DAY_START = 7, DAY_END = 19;
+  function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function byClock() { var h = new Date().getHours(); return (h >= DAY_START && h < DAY_END) ? 'light' : 'dark'; }
+  function resolve(mode) { return mode === 'auto' ? byClock() : mode; }
+  var saved = stored();
+  var mode = (saved === 'light' || saved === 'dark' || saved === 'auto') ? saved : 'auto';
+  var root = document.documentElement;
+  root.setAttribute('data-theme', resolve(mode));
+  root.setAttribute('data-theme-mode', mode);
+  window.__krTheme = { KEY: KEY, byClock: byClock, resolve: resolve, mode: mode };
+})();
+</script>
+
+
+<!-- LCP-critical: the intro loader poster gates the whole page reveal, so it
+     gets discovered and fetched before HTML parsing even reaches it. The
+     loader video itself already has preload="auto" on its <video> tag. -->
+<link rel="preload" as="image" href="images/killa-rary-piece-poster.jpg" fetchpriority="high" />
+
+<!-- Fonts are self-hosted (assets/fonts/*.woff2, bundled into style.min.css)
+     instead of fetched from Google Fonts — same families/weights/subsets,
+     one origin fewer to connect to. -->
+<link rel="stylesheet" href="assets/style.min.css" />
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <video id="loaderVideo" poster="images/killa-rary-piece-poster.jpg"
+         muted autoplay playsinline preload="auto" disablepictureinpicture disableremoteplayback>
+    <source src="images/killa-rary-piece.mp4" type="video/mp4">
+    <source src="images/killa-rary-piece.webm" type="video/webm">
+  </video>
+  <div class="loader-reveal">
+    <img class="loader-mark" src="images/cherry-mark.png" alt="" width="640" height="640">
+    <div class="loader-word">KILLA<span>RARY</span></div>
+  </div>
+</div>
+
+<header>
+  <nav class="nav">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="burger" id="openNav" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path class="cb-stem" d="M50 58 C 50 40, 40 26, 28 17" fill="none" stroke-width="6" stroke-linecap="round"/>
+          <path class="cb-stem" d="M50 58 C 51 42, 61 28, 73 19" fill="none" stroke-width="6" stroke-linecap="round"/>
+          <path class="cb-leaf" d="M50 57 C 41 45, 43 34, 55 29 C 61 40, 59 50, 50 57 Z"/>
+          <circle class="cb-fruit" cx="30" cy="74" r="19"/>
+          <circle class="cb-fruit" cx="72" cy="77" r="17"/>
+          <circle cx="23" cy="67" r="4.5" fill="#f2efe8" opacity="0.9"/>
+          <circle cx="66" cy="71" r="4" fill="#f2efe8" opacity="0.9"/>
+        </svg>
+      </button>
+      <a class="logo" href="#top" aria-label="Killa Rary — home">killa<em>.</em>rary</a>
+    </div>
+    <div class="nav-links">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#cherry" data-i18n="nav_cherry">The Cherry</a>
+      <a href="#walls" data-i18n="nav_walls">Walls</a>
+      <a href="#cars" data-i18n="nav_cars">Cars</a>
+      <a href="#process" data-i18n="nav_book">Book a wall</a>
+      <a href="#masterclass" data-i18n="nav_masterclass">Masterclass</a>
+      <button class="btn" id="openDrawer" data-i18n="nav_collect">Collectors <span class="arrow">→</span></button>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" data-lang="lv" aria-pressed="false">LV</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" data-mode="auto"
+              aria-label="Colour theme: automatic, follows the time of day">
+        <svg class="ico ico-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.5 8.5 0 0 1 9.6 4 8.6 8.6 0 1 0 20 14.4Z"/></svg>
+        <span class="theme-label">Auto</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top" class="i18n-zone">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="hero_eyebrow">Graffiti artist · Rīga, Latvia</span>
+      <h1 class="hero-name">
+        <span class="sr-only">Killa Rary</span>
+        <video class="hero-name-video" poster="images/hero-name-poster.jpg"
+               muted autoplay loop playsinline preload="auto" width="1400" height="1040"
+               disablepictureinpicture disableremoteplayback aria-hidden="true">
+          <source src="images/hero-name.mp4" type="video/mp4">
+          <source src="images/killa-rary-name.webm" type="video/webm">
+        </video>
+      </h1>
+      <p class="hero-tag" data-i18n="hero_tag"><span class="hl">Art is my meditation.</span> I hunt abandoned places and leave them louder than I found them.</p>
+      <p class="hero-sub" data-i18n="hero_sub">Twelve years deep on walls, cars, canvas across Latvia.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://ig.me/m/killa.rary" target="_blank" rel="noopener" data-i18n="hero_cta1">DM @killa.rary <span class="arrow">→</span></a>
+        <a class="btn ghost" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener" data-i18n="hero_cta2">Instagram profile</a>
+      </div>
+      <video class="hero-video-bg-mini" muted autoplay loop playsinline
+             preload="metadata" width="832" height="576" poster="images/killa-rary-piece-poster.jpg"
+             disablepictureinpicture disableremoteplayback aria-hidden="true">
+        <source src="images/killa-rary-piece.mp4" type="video/mp4">
+        <source src="images/killa-rary-piece.webm" type="video/webm">
+      </video>
+    </div>
+    <div class="splat" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ============ SURFACES ============ -->
+  <section id="surfaces" class="surfaces">
+    <div class="wrap">
+      <p class="hero-tag surfaces-line" data-i18n="surfaces_line"><span class="hl">It's simple.</span> If you've got the skill — and I do.</p>
+      <div class="surfaces-grid">
+        <a class="surface-tile reveal" href="#walls">
+          <div class="surface-media" data-parallax="0.14">
+            <picture><source type="image/avif" sizes="(max-width: 720px) 92vw, 360px" srcset="images/surface-walls-480.avif 480w, images/surface-walls-900.avif 900w"><source type="image/webp" sizes="(max-width: 720px) 92vw, 360px" srcset="images/surface-walls-480.webp 480w, images/surface-walls-900.webp 900w"><img width="900" height="1199" decoding="async" sizes="(max-width: 720px) 92vw, 360px" src="images/surface-walls.jpg" alt="Rainbow drip character mural painted across an underpass wall" loading="lazy"></picture>
+          </div>
+          <div class="surface-label">
+            <svg class="surface-icon" viewBox="0 0 100 100" aria-hidden="true">
+              <rect x="14" y="14" width="72" height="72" rx="4" fill="none" stroke="currentColor" stroke-width="8"/>
+              <line x1="14" y1="38" x2="86" y2="38" stroke="currentColor" stroke-width="8"/>
+              <line x1="14" y1="62" x2="86" y2="62" stroke="currentColor" stroke-width="8"/>
+              <line x1="50" y1="14" x2="50" y2="38" stroke="currentColor" stroke-width="8"/>
+              <line x1="32" y1="38" x2="32" y2="62" stroke="currentColor" stroke-width="8"/>
+              <line x1="68" y1="38" x2="68" y2="62" stroke="currentColor" stroke-width="8"/>
+              <line x1="50" y1="62" x2="50" y2="86" stroke="currentColor" stroke-width="8"/>
+            </svg>
+            <span data-i18n="surface_walls">Walls</span>
+          </div>
+        </a>
+        <a class="surface-tile reveal" href="#cars">
+          <div class="surface-media" data-parallax="0.22">
+            <picture><source type="image/avif" sizes="(max-width: 720px) 92vw, 360px" srcset="images/car-audi-airdome-480.avif 480w, images/car-audi-airdome-900.avif 900w"><source type="image/webp" sizes="(max-width: 720px) 92vw, 360px" srcset="images/car-audi-airdome-480.webp 480w, images/car-audi-airdome-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 720px) 92vw, 360px" src="images/car-audi-airdome.jpg" alt="Blue Audi wrapped in custom 'Airdome' graffiti lettering and characters, parked outdoors in Rīga" loading="lazy"></picture>
+          </div>
+          <div class="surface-label">
+            <svg class="surface-icon" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M10 62 L14 42 Q16 36 24 36 L38 36 L48 20 L74 20 Q80 20 83 26 L90 42 L92 42 L92 62" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="10" y1="62" x2="92" y2="62" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="28" cy="64" r="10" fill="none" stroke="currentColor" stroke-width="8"/>
+              <circle cx="74" cy="64" r="10" fill="none" stroke="currentColor" stroke-width="8"/>
+            </svg>
+            <span data-i18n="surface_cars">Cars</span>
+          </div>
+        </a>
+        <a class="surface-tile reveal" href="#collectors" data-surface-collect>
+          <div class="surface-media" data-parallax="0.18">
+            <picture><source type="image/avif" sizes="(max-width: 720px) 92vw, 360px" srcset="images/surface-canvas-480.avif 480w, images/surface-canvas-900.avif 900w"><source type="image/webp" sizes="(max-width: 720px) 92vw, 360px" srcset="images/surface-canvas-480.webp 480w, images/surface-canvas-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 720px) 92vw, 360px" src="images/surface-canvas.jpg" alt="Pink and blue character canvas propped against a tagged wall" loading="lazy"></picture>
+          </div>
+          <div class="surface-label">
+            <svg class="surface-icon" viewBox="0 0 100 100" aria-hidden="true">
+              <rect x="20" y="16" width="60" height="60" rx="2" fill="none" stroke="currentColor" stroke-width="8"/>
+              <path d="M20 86 L38 76 M62 76 L80 86" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+              <path d="M34 60 L54 32 L66 46 L80 26" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="surface_canvas">Canvas</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="about_eyebrow">About the artist</span>
+        <h2 class="section-title" data-i18n="about_title">A small <span class="paint">motor</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <div class="qna-list">
+            <div class="qna-item">
+              <h3 class="qna-q" data-i18n="qna_q1">Who do I like being?</h3>
+              <p class="qna-a" data-i18n="qna_a1">I like being an artist from Gulbene — one whose way of expressing himself, going all in, proves that every possible surface can be tagged. Whatever it is: a leather jacket, underwear, or a Maserati.</p>
+            </div>
+            <div class="qna-item">
+              <h3 class="qna-q" data-i18n="qna_q2">What do I draw?</h3>
+              <p class="qna-a" data-i18n="qna_a2">I'm working on developing my vision. Right now that means drawing the Cherry — my original character — and when that gets old, I move on to something new.</p>
+            </div>
+            <div class="qna-item">
+              <h3 class="qna-q" data-i18n="qna_q3">Where?</h3>
+              <p class="qna-a" data-i18n="qna_a3">It all started on walls in Ziepniekkalns. These days I take whatever chances come my way, wherever they are.</p>
+            </div>
+            <div class="qna-item">
+              <h3 class="qna-q" data-i18n="qna_q4">When?</h3>
+              <p class="qna-a" data-i18n="qna_a4">My first piece happened twelve years ago. I used car paint to spray my favourite artist's character onto an old concrete fence.</p>
+            </div>
+            <div class="qna-item">
+              <h3 class="qna-q" data-i18n="qna_q5">What do I paint on?</h3>
+              <p class="qna-a" data-i18n="qna_a5">Walls, cars, canvas, paper, fences. Anything can be tagged.</p>
+            </div>
+            <div class="qna-item">
+              <h3 class="qna-q" data-i18n="qna_q6">Why do I draw</h3>
+              <p class="qna-a" data-i18n="qna_a6">The second I touch the cap to the can, I get the best feeling in the world. Drawing! I like it, so I do it. What other people think is its own huge spread of opinions. Or more precisely — when someone sees my work and it stirs some kind of feeling in them, that's exactly what I like. I like to just feel it! I'd love to draw professionally, meaning get paid for it. Either way, I'm still going to keep tagging houses, walls and cars. Paid or not, I'll still tag you, your girlfriend, and her car! Talking my way out of situations while staying on neutral terms with the people around me is my talent, and you can see a little of it right here. Once a piece gets painted over — it's gone. That's the "STYLE," a.k.a. Graffiti.</p>
+            </div>
+            <div class="qna-item">
+              <h3 class="qna-q" data-i18n="qna_q7">How often?</h3>
+              <p class="qna-a" data-i18n="qna_a7">I go by my own internal clock, and I make what comes from the heart.</p>
+            </div>
+          </div>
+          <div class="qna-sign" data-i18n="qna_sign">— Killa . Rary</div>
+          <blockquote class="pull-quote">
+            <span class="quote-label" data-i18n="quote_label">Killa Rary once said</span>
+            <span data-i18n="quote_main">"Everyone tries to be outside the frame — but to sell art, you also have to know how to frame it."</span>
+            <small data-i18n="quote_small"><span class="trans">Original: "Visi mēģina būt ārpus rāmjiem — bet lai mākslu pārdotu, to jāprot arī ierāmēt."</span>— Straume fest</small>
+          </blockquote>
+        </div>
+        <div class="fact-stack reveal">
+          <div class="fact"><b>12+</b><span data-i18n="fact1">Years on walls</span></div>
+          <div class="fact"><b>LV</b><span data-i18n="fact2">Based in Latvia, paints anywhere</span></div>
+          <div class="fact"><b>1</b><span data-i18n="fact3">Signature character on every piece</span></div>
+          <div class="fact"><b>∞</b><span data-i18n="fact4">Abandoned places scouted</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHERRY ============ -->
+  <section class="cherry" id="cherry">
+    <div class="wrap">
+      <div class="cherry-grid">
+        <div class="cherry-mark reveal" aria-hidden="true">
+          <img src="images/cherry-mark.png" width="640" height="640" alt="Killa Rary's signature character — outline drawing" class="char-mark" loading="lazy">
+        </div>
+        <div class="cherry-copy reveal">
+          <span class="eyebrow" data-i18n="cherry_eyebrow">The signature</span>
+          <h2 class="section-title" data-i18n="cherry_title">The cherry <span class="paint">on the cake</span></h2>
+          <p data-i18n="cherry_p1">My <strong>signature character</strong>, remixed for every wall — spot the cherry, and you know I was here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WALLS ============ -->
+  <section id="walls">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="walls_eyebrow">Selected walls</span>
+        <h2 class="section-title" data-i18n="walls_title">Fresh off <span class="paint">the wall</span></h2>
+      </div>
+      <div class="walls-grid">
+        <a class="wall-card reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="wall-img"><picture><source type="image/avif" sizes="(max-width: 900px) 92vw, 350px" srcset="images/wall-brain-food-480.avif 480w, images/wall-brain-food-900.avif 900w"><source type="image/webp" sizes="(max-width: 900px) 92vw, 350px" srcset="images/wall-brain-food-480.webp 480w, images/wall-brain-food-900.webp 900w"><img width="900" height="912" decoding="async" sizes="(max-width: 900px) 92vw, 350px" src="images/wall-brain-food.jpg" alt="Killa Rary mural in an abandoned building — teal demon character with red eyes" loading="lazy"></picture></div>
+          <div class="wall-meta">
+            <h3 data-i18n="wall1_title">Brain food</h3>
+            <p data-i18n="wall1_desc">I let a teal demon loose on raw concrete, deep in a dead factory.</p>
+            <span class="loc" data-i18n="wall1_loc">WALL · Abandoned spot · Latvia · 2024</span>
+          </div>
+        </a>
+        <a class="wall-card reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="wall-img"><picture><source type="image/avif" sizes="(max-width: 900px) 92vw, 350px" srcset="images/wall-bmw-hood-480.avif 480w, images/wall-bmw-hood-900.avif 900w"><source type="image/webp" sizes="(max-width: 900px) 92vw, 350px" srcset="images/wall-bmw-hood-480.webp 480w, images/wall-bmw-hood-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 900px) 92vw, 350px" src="images/wall-bmw-hood.jpg" alt="BMW E36 with a custom Killa Rary character painted on the raised hood, at night" loading="lazy" style="object-position: center 46%"></picture></div>
+          <div class="wall-meta">
+            <h3 data-i18n="wall2_title">Go hard!</h3>
+            <p data-i18n="wall2_desc">I sprayed a snarling blue bull on a BMW hood — graffiti that does highway speeds.</p>
+            <span class="loc" data-i18n="wall2_loc">CAR · Custom hood · BMW E36</span>
+          </div>
+        </a>
+        <a class="wall-card reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="wall-img"><picture><source type="image/avif" sizes="(max-width: 900px) 92vw, 350px" srcset="images/wall-canvas-drop-480.avif 480w, images/wall-canvas-drop-900.avif 900w"><source type="image/webp" sizes="(max-width: 900px) 92vw, 350px" srcset="images/wall-canvas-drop-480.webp 480w, images/wall-canvas-drop-900.webp 900w"><img width="900" height="900" decoding="async" sizes="(max-width: 900px) 92vw, 350px" src="images/wall-canvas-drop.jpg" alt="Killa Rary in a chrome mask holding a freshly painted canvas in the snow, wall piece behind" loading="lazy"></picture></div>
+          <div class="wall-meta">
+            <h3 data-i18n="wall3_title">Canvas drop</h3>
+            <p data-i18n="wall3_desc">Chrome mask, fresh snow, fresh canvas — I paint wall energy you can hang at home.</p>
+            <span class="loc" data-i18n="wall3_loc">CANVAS · 2023</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="section-head reveal walls-more-head">
+        <span class="eyebrow" data-i18n="wallsmore_eyebrow">More walls</span>
+        <h3 class="section-title" style="font-size:clamp(28px, 4vw, 44px);" data-i18n="wallsmore_title">Straight off <span class="paint">the bricks</span></h3>
+      </div>
+      <div class="gallery-grid">
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-winter-bridge-480.avif 480w, images/wall-winter-bridge-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-winter-bridge-480.webp 480w, images/wall-winter-bridge-900.webp 900w"><img width="900" height="600" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-winter-bridge.jpg" alt="Teal graffiti character painted under a concrete bridge in winter, bare branches in front" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore1_cap">Winter bridge · 2026</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-abstract-mask-480.avif 480w, images/wall-abstract-mask-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-abstract-mask-480.webp 480w, images/wall-abstract-mask-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-abstract-mask.jpg" alt="Pink and red abstract graffiti mask painted on a broken concrete slab at night" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore2_cap">Night slab · Abstract mask</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-gulbene-pastel-480.avif 480w, images/wall-gulbene-pastel-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-gulbene-pastel-480.webp 480w, images/wall-gulbene-pastel-900.webp 900w"><img width="900" height="900" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-gulbene-pastel.jpg" alt="Pastel rainbow graffiti character painted on a wooden garage door in the snow, Gulbene" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore3_cap">Gulbene · Pastel wrap</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-green-brick-480.avif 480w, images/wall-green-brick-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-green-brick-480.webp 480w, images/wall-green-brick-900.webp 900w"><img width="900" height="900" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-green-brick.jpg" alt="Blue and green graffiti character painted on a brick wall inside an abandoned building" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore4_cap">Green brick · Abandoned</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-red-devil-tags-480.avif 480w, images/wall-red-devil-tags-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-red-devil-tags-480.webp 480w, images/wall-red-devil-tags-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-red-devil-tags.jpg" alt="Red devil graffiti character surrounded by other tags on a rough plaster wall" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore5_cap">Red devil · Among tags</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-red-devil-clean-480.avif 480w, images/wall-red-devil-clean-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-red-devil-clean-480.webp 480w, images/wall-red-devil-clean-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-red-devil-clean.jpg" alt="Red devil graffiti character on a white brick wall, signed Killa Rary 2026" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore6_cap">Signed original · 2026</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-pink-pig-forest-480.avif 480w, images/wall-pink-pig-forest-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-pink-pig-forest-480.webp 480w, images/wall-pink-pig-forest-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-pink-pig-forest.jpg" alt="Pink pig graffiti character on a blue starry background, concrete slab in a forest at sunset" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore7_cap">Forest slab · Golden hour</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-drip-forest-480.avif 480w, images/wall-drip-forest-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-drip-forest-480.webp 480w, images/wall-drip-forest-900.webp 900w"><img width="900" height="918" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-drip-forest.jpg" alt="Dripping yellow, green and pink graffiti character on a concrete wall in the forest" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore8_cap">Drip style · Forest wall</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-blue-devil-river-480.avif 480w, images/wall-blue-devil-river-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-blue-devil-river-480.webp 480w, images/wall-blue-devil-river-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-blue-devil-river.jpg" alt="Blue devil graffiti character with red horns on a riverside wall, trees behind" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore9_cap">Riverside · Blue devil</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-killa-tag-480.avif 480w, images/wall-killa-tag-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-killa-tag-480.webp 480w, images/wall-killa-tag-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-killa-tag.jpg" alt="Blue 'KILLA' graffiti lettering tag sprayed over a heavily layered wall" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore10_cap">Tag · Killa</span>
+        </a>
+        <a class="gallery-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="gallery-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-tunnel-rainbow-480.avif 480w, images/wall-tunnel-rainbow-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-tunnel-rainbow-480.webp 480w, images/wall-tunnel-rainbow-900.webp 900w"><img width="900" height="1199" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-tunnel-rainbow.jpg" alt="Rainbow-coloured dripping graffiti face mural painted in an underpass tunnel" loading="lazy"></picture></div>
+          <span class="gallery-cap" data-i18n="wallmore11_cap">Underpass · Rainbow drip</span>
+        </a>
+      </div>
+
+      <div class="walls-cta reveal" id="collectors">
+        <button class="btn" id="openDrawer2" data-i18n="walls_collect_cta">View collectors items <span class="arrow">→</span></button>
+        <a class="btn ghost" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener" data-i18n="walls_cta">Full archive on Instagram <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARS ============ -->
+  <section id="cars" class="cars">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="cars_eyebrow">On four wheels</span>
+        <h2 class="section-title" data-i18n="cars_title">Built for <span class="paint">the road</span></h2>
+        <p class="cars-sub" data-i18n="cars_sub">Drift builds, daily drivers, one-off liveries — I paint full-body graffiti, live.</p>
+      </div>
+      <div class="cars-grid">
+        <a class="car-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="car-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-audi-airdome-480.avif 480w, images/car-audi-airdome-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-audi-airdome-480.webp 480w, images/car-audi-airdome-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/car-audi-airdome.jpg" alt="Blue Audi wrapped in custom 'Airdome' graffiti lettering and characters, parked outdoors in Rīga" loading="lazy"></picture></div>
+          <span class="car-cap" data-i18n="car1_cap">Audi · Airdome</span>
+        </a>
+        <a class="car-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="car-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-vw-golf-gribtrip-480.avif 480w, images/car-vw-golf-gribtrip-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-vw-golf-gribtrip-480.webp 480w, images/car-vw-golf-gribtrip-900.webp 900w"><img width="900" height="516" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/car-vw-golf-gribtrip.jpg" alt="VW Golf airbrushed with blue flame graphics and a bold 'Gribtrip' graffiti logo at a drift event" loading="lazy"></picture></div>
+          <span class="car-cap" data-i18n="car2_cap">VW Golf · Gribtrip</span>
+        </a>
+        <a class="car-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="car-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-bmw-e30-drift-480.avif 480w, images/car-bmw-e30-drift-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-bmw-e30-drift-480.webp 480w, images/car-bmw-e30-drift-900.webp 900w"><img width="900" height="452" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/car-bmw-e30-drift.jpg" alt="BMW E30 drift car with colourful graffiti bodywork, headlights glowing red in front of a crowd" loading="lazy"></picture></div>
+          <span class="car-cap" data-i18n="car3_cap">BMW E30 · Drift livery</span>
+        </a>
+        <a class="car-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="car-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-bmw-e30-cartoon-480.avif 480w, images/car-bmw-e30-cartoon-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-bmw-e30-cartoon-480.webp 480w, images/car-bmw-e30-cartoon-900.webp 900w"><img width="900" height="558" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/car-bmw-e30-cartoon.jpg" alt="BMW E30 airbrushed with SpongeBob, Patrick and Hello Kitty characters over a graffiti zebra pattern" loading="lazy"></picture></div>
+          <span class="car-cap" data-i18n="car4_cap">BMW E30 · Cartoon wrap</span>
+        </a>
+        <a class="car-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="car-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-latvian-side-wagon-480.avif 480w, images/car-latvian-side-wagon-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/car-latvian-side-wagon-480.webp 480w, images/car-latvian-side-wagon-900.webp 900w"><img width="900" height="774" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/car-latvian-side-wagon.jpg" alt="BMW wagon painted in purple and pink 'Latvian Side' graffiti, photographed at night with the owner on the roof" loading="lazy"></picture></div>
+          <span class="car-cap" data-i18n="car5_cap">BMW wagon · Latvian Side</span>
+        </a>
+        <a class="car-tile reveal" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">
+          <div class="car-img"><picture><source type="image/avif" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-bmw-hood-480.avif 480w, images/wall-bmw-hood-900.avif 900w"><source type="image/webp" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" srcset="images/wall-bmw-hood-480.webp 480w, images/wall-bmw-hood-900.webp 900w"><img width="900" height="1200" decoding="async" sizes="(max-width: 559px) 92vw, (max-width: 979px) 46vw, 366px" src="images/wall-bmw-hood.jpg" alt="BMW E36 with a custom Killa Rary character painted on the raised hood, at night" loading="lazy"></picture></div>
+          <span class="car-cap" data-i18n="car6_cap">BMW E36 · Go Hard hood</span>
+        </a>
+      </div>
+      <!-- ============ CAR STYLE SESSION — €30 ============ -->
+      <div class="session-card reveal" id="session">
+        <div class="session-copy">
+          <span class="eyebrow" data-i18n="session_eyebrow">Car style session</span>
+          <h3 class="section-title" data-i18n="session_title">A drawing for <span class="paint">your car's style</span></h3>
+          <p data-i18n="session_p1">Order a session and I'll draw a custom design made for your car — your build, your colours, your vibe. You get the drawing; the style is yours.</p>
+          <ol class="session-steps">
+            <li><span class="s-num">01</span><span data-i18n="session_s1">Pay €30 to book the session and DM me photos of your car.</span></li>
+            <li><span class="s-num">02</span><span data-i18n="session_s2">I draw a one-off design in my style, fitted to your car.</span></li>
+            <li><span class="s-num">03</span><span data-i18n="session_s3">Want it painted for real? I'll tell you what that costs.</span></li>
+          </ol>
+        </div>
+        <div class="session-buy">
+          <div class="session-price">€30<small data-i18n="session_price_sub">per design session</small></div>
+          <a class="btn" id="carSessionBuy" href="https://buy.stripe.com/REPLACE_CAR_SESSION_LINK" target="_blank" rel="noopener" data-i18n="session_cta">Order the session <span class="arrow">→</span></a>
+          <p class="session-note" data-i18n="session_note">Painting the real car is priced per project — Killa Rary will tell you how much after the session.</p>
+          <p class="session-dm" data-i18n="session_dm">Questions first? <a href="https://ig.me/m/killa.rary" target="_blank" rel="noopener">DM @killa.rary</a></p>
+        </div>
+      </div>
+
+      <div class="walls-cta reveal">
+        <a class="btn ghost" href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener" data-i18n="cars_cta">More rides on Instagram <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="process commission" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="proc_eyebrow">Book a wall · How it works</span>
+        <h2 class="section-title" data-i18n="proc_title">From DM <span class="paint">to done</span></h2>
+      </div>
+      <div class="proc-grid reveal">
+        <div class="proc-step">
+          <div class="proc-num">01</div>
+          <h3 data-i18n="proc1_t">Send the wall</h3>
+          <p data-i18n="proc1_p">Send me a photo, rough size, and where it lives.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">02</div>
+          <h3 data-i18n="proc2_t">Sketch &amp; price</h3>
+          <p data-i18n="proc2_p">I'll come back with a sketch direction and a clear quote.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">03</div>
+          <h3 data-i18n="proc3_t">Paint day</h3>
+          <p data-i18n="proc3_p">Date locked, cans packed — I'm done in a day or two.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">04</div>
+          <h3 data-i18n="proc4_t">The cherry</h3>
+          <p data-i18n="proc4_p">I finish with the cherry on top. Final photos included.</p>
+          <span class="tagline" data-i18n="proc4_tag">Then it's yours forever.</span>
+        </div>
+      </div>
+      <div class="proc-services reveal">
+        <ul class="service-list reveal">
+          <li data-i18n="svc1">Murals &amp; facades <span>exterior walls, any scale</span></li>
+          <li data-i18n="svc2">Interior pieces <span>offices, bars, bedrooms</span></li>
+          <li data-i18n="svc3">Live painting <span>festivals &amp; events</span></li>
+          <li data-i18n="svc4">Canvas &amp; commissions <span>art you can move house with</span></li>
+          <li data-i18n="svc5">Clothing &amp; apparel <span>jackets, denim, custom pieces</span></li>
+        </ul>
+      </div>
+      <div class="proc-cta reveal">
+        <a class="btn" href="https://ig.me/m/killa.rary" target="_blank" rel="noopener" data-i18n="proc_cta">Start with a DM <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MASTERCLASS ============ -->
+  <section id="masterclass">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="mc_eyebrow">Learn direct</span>
+        <h2 class="section-title" data-i18n="mc_title">Book a <span class="paint">masterclass</span></h2>
+        <p class="cars-sub" data-i18n="mc_sub">One-on-one or small group — learn cans, caps and character straight from me.</p>
+      </div>
+      <div class="session-card reveal" id="masterclassCard">
+        <div class="session-copy">
+          <span class="eyebrow" data-i18n="mc_card_eyebrow">Masterclass</span>
+          <h3 class="section-title" data-i18n="mc_card_title">Paint a <span class="paint">character</span>, start to finish</h3>
+          <p data-i18n="mc_p1">A hands-on session — sketch, can control, colour, fill and outline. You leave with a piece you painted yourself.</p>
+          <ol class="session-steps">
+            <li><span class="s-num">01</span><span data-i18n="mc_s1">Book your slot and tell me your experience level.</span></li>
+            <li><span class="s-num">02</span><span data-i18n="mc_s2">We meet in Rīga (or your city, by arrangement) and paint together.</span></li>
+            <li><span class="s-num">03</span><span data-i18n="mc_s3">You walk away with your own piece and the basics locked in.</span></li>
+          </ol>
+        </div>
+        <div class="session-buy">
+          <div class="session-price">—<small data-i18n="mc_price_sub">per masterclass</small></div>
+          <a class="btn" id="masterclassBuy" href="https://buy.stripe.com/REPLACE_MASTERCLASS_LINK" target="_blank" rel="noopener" data-i18n="mc_cta">Book the masterclass <span class="arrow">→</span></a>
+          <p class="session-note" data-i18n="mc_note">Groups, kids' sessions and studio visits — just ask.</p>
+          <p class="session-dm" data-i18n="mc_dm">Questions first? <a href="https://ig.me/m/killa.rary" target="_blank" rel="noopener">DM @killa.rary</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+
+<!-- ============ NAV SIDEBAR ============ -->
+<aside class="navdrawer i18n-zone" id="navdrawer" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="navdrawer-head">
+    <span class="logo">killa<em style="color:var(--spray);font-style:normal;">.</em>rary</span>
+    <button class="drawer-close light" id="closeNav" aria-label="Close menu">✕</button>
+  </div>
+  <nav>
+    <a href="#about" data-nav-link><span class="num">01</span><span data-i18n="nav_about">About</span></a>
+    <a href="#cherry" data-nav-link><span class="num">02</span><span data-i18n="nav_cherry">The Cherry</span></a>
+    <a href="#walls" data-nav-link><span class="num">03</span><span data-i18n="nav_walls">Walls</span></a>
+    <a href="#cars" data-nav-link><span class="num">04</span><span data-i18n="nav_cars">Cars</span></a>
+    <a href="#collectors" data-nav-link><span class="num">05</span><span data-i18n="navs_collect">Collectors</span></a>
+    <a href="#process" data-nav-link><span class="num">06</span><span data-i18n="nav_book">Book a wall</span></a>
+    <a href="#masterclass" data-nav-link><span class="num">07</span><span data-i18n="nav_masterclass">Masterclass</span></a>
+  </nav>
+  <div class="navdrawer-foot">
+    <a href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">Instagram → @killa.rary</a>
+  </div>
+</aside>
+
+<!-- ============ COLLECTORS DRAWER ============ -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer i18n-zone" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <button class="drawer-close" id="closeDrawer" aria-label="Close">✕</button>
+    <span class="eyebrow" data-i18n="side_eyebrow">Collectors items</span>
+    <h2 id="drawerTitle" data-i18n="side_title">Own a <span class="paint">piece</span></h2>
+    <p data-i18n="side_sub">Original spray on canvas. One of one, signed, straight from me. DM to claim.</p>
+  </div>
+
+  <div class="drawer-body">
+    <article class="collect-item">
+      <div class="collect-img"><picture><source type="image/avif" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-behind-the-fence-480.avif 480w, images/collect-behind-the-fence-820.avif 820w"><source type="image/webp" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-behind-the-fence-480.webp 480w, images/collect-behind-the-fence-820.webp 820w"><img width="820" height="820" decoding="async" sizes="(max-width: 480px) 88vw, 400px" src="images/collect-behind-the-fence.jpg" alt="Character painted over Latvian newspaper collage behind chain-link mesh in a welded steel frame" loading="lazy"></picture></div>
+      <div class="collect-meta">
+        <h3 data-i18n="item1_title">—</h3>
+        <p class="collect-caption" data-i18n="item1_cap">—</p>
+        <p class="collect-story" data-i18n="item1_story">—</p>
+        <p class="collect-spec" data-i18n="item1_spec">—</p>
+        <div class="collect-row">
+          <span class="collect-price" data-i18n="item1_price">—</span>
+          <span class="badge available" data-i18n="badge_available">—</span>
+        </div>
+        <a class="btn" data-stripe-item="item1" href="https://ig.me/m/killa.rary" target="_blank" rel="noopener" data-i18n="side_cta">DM <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="collect-item">
+      <div class="collect-img"><picture><source type="image/avif" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-bleed-through-480.avif 480w, images/collect-bleed-through-820.avif 820w"><source type="image/webp" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-bleed-through-480.webp 480w, images/collect-bleed-through-820.webp 820w"><img width="820" height="820" decoding="async" sizes="(max-width: 480px) 88vw, 400px" src="images/collect-bleed-through.jpg" alt="Iridescent devil canvas mounted over a matching wall mural" loading="lazy"></picture></div>
+      <div class="collect-meta">
+        <h3 data-i18n="item2_title">—</h3>
+        <p class="collect-caption" data-i18n="item2_cap">—</p>
+        <p class="collect-story" data-i18n="item2_story">—</p>
+        <p class="collect-spec" data-i18n="item2_spec">—</p>
+        <div class="collect-row">
+          <span class="collect-price" data-i18n="item2_price">—</span>
+          <span class="badge available" data-i18n="badge_available">—</span>
+        </div>
+        <a class="btn" data-stripe-item="item2" href="https://ig.me/m/killa.rary" target="_blank" rel="noopener" data-i18n="side_cta">DM <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="collect-item">
+      <div class="collect-img"><picture><source type="image/avif" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-green-devil-480.avif 480w, images/collect-green-devil-820.avif 820w"><source type="image/webp" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-green-devil-480.webp 480w, images/collect-green-devil-820.webp 820w"><img width="820" height="820" decoding="async" sizes="(max-width: 480px) 88vw, 400px" src="images/collect-green-devil.jpg" alt="Green stencil demon on magenta fade" loading="lazy"></picture></div>
+      <div class="collect-meta">
+        <h3 data-i18n="item3_title">—</h3>
+        <p class="collect-caption" data-i18n="item3_cap">—</p>
+        <p class="collect-story" data-i18n="item3_story">—</p>
+        <p class="collect-spec" data-i18n="item3_spec">—</p>
+        <div class="collect-row">
+          <span class="collect-price" data-i18n="item3_price">—</span>
+          <span class="badge available" data-i18n="badge_available">—</span>
+        </div>
+        <a class="btn" data-stripe-item="item3" href="https://ig.me/m/killa.rary" target="_blank" rel="noopener" data-i18n="side_cta">DM <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="collect-item">
+      <div class="collect-img"><picture><source type="image/avif" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-blue-bull-480.avif 480w, images/collect-blue-bull-900.avif 900w"><source type="image/webp" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-blue-bull-480.webp 480w, images/collect-blue-bull-900.webp 900w"><img width="900" height="900" decoding="async" sizes="(max-width: 480px) 88vw, 400px" src="images/collect-blue-bull.jpg" alt="Blue and black character, spray on canvas, 2023" loading="lazy"></picture></div>
+      <div class="collect-meta">
+        <h3 data-i18n="item4_title">—</h3>
+        <p class="collect-caption" data-i18n="item4_cap">—</p>
+        <p class="collect-story" data-i18n="item4_story">—</p>
+        <p class="collect-spec" data-i18n="item4_spec">—</p>
+        <div class="collect-row">
+          <span class="collect-price" data-i18n="item4_price">—</span>
+          <span class="badge sold" data-i18n="badge_sold">—</span>
+        </div>
+        <a class="btn" data-sold href="#" aria-disabled="true" data-i18n="side_sold_cta">Sold</a>
+      </div>
+    </article>
+
+    <article class="collect-item">
+      <div class="collect-img"><picture><source type="image/avif" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-eye-of-the-storm-480.avif 480w, images/collect-eye-of-the-storm-820.avif 820w"><source type="image/webp" sizes="(max-width: 480px) 88vw, 400px" srcset="images/collect-eye-of-the-storm-480.webp 480w, images/collect-eye-of-the-storm-820.webp 820w"><img width="820" height="820" decoding="async" sizes="(max-width: 480px) 88vw, 400px" src="images/collect-eye-of-the-storm.jpg" alt="Close-up of the character's eye in tangled colour threads, brushed steel frame" loading="lazy"></picture></div>
+      <div class="collect-meta">
+        <h3 data-i18n="item5_title">—</h3>
+        <p class="collect-caption" data-i18n="item5_cap">—</p>
+        <p class="collect-story" data-i18n="item5_story">—</p>
+        <p class="collect-spec" data-i18n="item5_spec">—</p>
+        <div class="collect-row">
+          <span class="collect-price" data-i18n="item5_price">—</span>
+          <span class="badge available" data-i18n="badge_available">—</span>
+        </div>
+        <a class="btn" data-stripe-item="item5" href="https://ig.me/m/killa.rary" target="_blank" rel="noopener" data-i18n="side_cta">DM <span class="arrow">→</span></a>
+      </div>
+    </article>
+
+    <article class="collect-item">
+      <div class="collect-img"><span class="ghost" data-i18n="ghost1">Add canvas photo here</span></div>
+      <div class="collect-meta">
+        <h3 data-i18n="item6_title">—</h3>
+        <p class="collect-caption" data-i18n="item6_cap">—</p>
+        <p class="collect-story" data-i18n="item6_story">—</p>
+        <p class="collect-spec" data-i18n="item6_spec">—</p>
+        <div class="collect-row">
+          <span class="collect-price" data-i18n="item6_price">—</span>
+          <span class="badge commission" data-i18n="badge_commission">—</span>
+        </div>
+        <a class="btn" href="https://ig.me/m/killa.rary" target="_blank" rel="noopener" data-i18n="side_cta2">DM <span class="arrow">→</span></a>
+      </div>
+    </article>
+  </div>
+
+  <div class="drawer-foot" data-i18n="side_foot">Ships from Rīga · Worldwide on request</div>
+</aside>
+
+<!-- ============ FOOTER ============ -->
+<footer class="i18n-zone">
+  <div class="wrap">
+    <p class="foot-tag reveal" data-i18n="foot_tag">Walls. Cars. Canvas. Still simple.</p>
+    <div class="foot-name reveal">Killa Rary</div>
+    <div class="foot-row">
+      <span data-i18n="foot_copy">© 2026 Killa Rary · Rīga, Latvia</span>
+      <a href="https://www.instagram.com/killa.rary/" target="_blank" rel="noopener">Instagram → @killa.rary</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.min.js" defer></script>
+
+</body>
+</html>
