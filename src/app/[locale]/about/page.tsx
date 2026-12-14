@@ -292,7 +292,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         <section id="commission" className="scroll-mt-20 bg-spray px-4 py-20 text-soot sm:px-6 sm:py-28" aria-labelledby="commission-title">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
             <div>
-              <h2 id="commission-title" className="display text-[clamp(48px,7vw,112px)]">
+              <h2 id="commission-title" className="display text-[clamp(48px,7vw,112px)] max-sm:text-[clamp(34px,11vw,48px)]">
                 {d["about.contactTitle"]}
               </h2>
               <p className="mt-6 max-w-[36ch] text-[19px] leading-snug">{d["about.contactSub"]}</p>

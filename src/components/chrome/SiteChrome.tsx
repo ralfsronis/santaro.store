@@ -190,7 +190,7 @@ export function SiteChrome({ locale, dict, instagramUrl, handle, artistName, sho
                     }}
                   >
                     <span className="meta w-6 text-fog tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="display text-[clamp(44px,9vw,112px)] transition-colors duration-[var(--duration-ui)] group-hover:text-spray">
+                    <span className="display text-[clamp(44px,9vw,112px)] max-sm:text-[clamp(28px,9.5vw,44px)] transition-colors duration-[var(--duration-ui)] group-hover:text-spray">
                       {l.label}
                     </span>
                   </Link>

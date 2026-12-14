@@ -60,8 +60,7 @@ Nothing here changes DNS; pointing killarary.com at the new deployment is a sepa
 - Unknown artwork/journal slugs return a real 404 via `src/proxy.ts` (published-slug list cached 60s per
   instance; for up to 60s after unpublishing, a URL may serve the not-found page with status 200 + `noindex`).
 - Messages sent without JavaScript skip the anti-spam timer; they are kept and flagged "unverified" in the inbox.
-- Open layout bug: at 320px the EN About page's commission section overflows (361px wide), and the home
-  "Galerija" label touches the right edge. 375–2560px checked clean.
+- Layout checked from 320px to 2560px (no sideways scroll, no clipped text; covered by `tests/e2e/fallback.spec.ts`).
 - Self-hosting with `next start`: delete `.next/server/route-cache` when rebuilding in place.
 - Lighthouse (local, production build): accessibility/SEO/best-practices 100 on public pages (journal is
   `noindex` while empty); desktop performance 98–100; mobile performance 76–87 on gallery/about/artwork —

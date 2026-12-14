@@ -115,7 +115,9 @@ export function StageHost({ locale, dict }: { locale: Locale; dict: Pick<Dict, "
         const el = labels[id].current;
         const p = screen[id];
         if (el && p.r > 0) {
-          el.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y + p.r * 1.02)}px, 0) translateX(-50%)`;
+          const half = el.offsetWidth / 2 + 4; // keep the whole label on screen
+          const x = Math.min(Math.max(p.x, half), window.innerWidth - half);
+          el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(p.y + p.r * 1.02)}px, 0) translateX(-50%)`;
         }
       }
       raf = requestAnimationFrame(loop);
@@ -230,14 +232,15 @@ export function StageHost({ locale, dict }: { locale: Locale; dict: Pick<Dict, "
           // before the live scene is ready (or without WebGL) labels sit under the cherries of the poster,
           // using the same object-fit: cover maths as the <picture>
           // (translate, not left/top: the hand-over to the live transform is then not a layout shift)
-          ready ? "" : "[translate:calc(var(--l-land-x)_-_50%)_var(--l-land-y)] portrait:[translate:calc(var(--l-port-x)_-_50%)_var(--l-port-y)]",
+          // (x is clamped so a label near the edge of a narrow screen stays fully on screen)
+          ready ? "" : "[translate:calc(clamp(5.5rem,var(--l-land-x),100vw_-_5.5rem)_-_50%)_var(--l-land-y)] portrait:[translate:calc(clamp(5.5rem,var(--l-port-x),100vw_-_5.5rem)_-_50%)_var(--l-port-y)]",
         ].join(" ")}
         style={posterAnchor(id)}
       >
         <span className={`display text-[clamp(22px,3.2vw,40px)] transition-transform duration-300 ease-[var(--ease-out)] ${isOn ? "-translate-y-1" : ""}`}>
           <span className={isOn ? "shimmer" : ""}>{main}</span>
         </span>
-        <span className="meta text-ink-3">{sub}</span>
+        <span className="meta text-ink-3 max-sm:max-w-[8.5rem] max-sm:text-balance">{sub}</span>
       </Link>
     );
   };
