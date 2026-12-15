@@ -1,7 +1,9 @@
 export const env = {
-  // On Vercel, fall back to the project's production domain so a zero-config import still gets correct canonical/OG/sitemap URLs.
+  // Without NEXT_PUBLIC_SITE_URL, fall back to the host's own address (Render, then Vercel) so a
+  // zero-config deploy still gets correct canonical/OG/sitemap URLs. Only server code reads this.
   siteUrl: (
     process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
     (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`) ||
     "http://localhost:3000"
   ).replace(/\/$/, ""),

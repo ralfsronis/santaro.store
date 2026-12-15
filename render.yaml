@@ -1,0 +1,28 @@
+# Render Blueprint — free launch (https://render.com → New → Blueprint → this repository).
+# Free web service + free Supabase: $0/month. Trade-offs and steps: docs/GO-LIVE.md.
+# Values marked `sync: false` are secrets: Render asks for them when the Blueprint is applied.
+# They may be left empty at first; the public site then runs on the built-in content.
+services:
+  - type: web
+    name: killa-rary
+    runtime: node
+    plan: free               # sleeps after 15 min without visitors; .github/workflows/keep-warm.yml wakes it by day
+    region: frankfurt
+    buildCommand: npm ci && rm -rf .next && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      # Leave unset until the domain moves; the site then uses its own onrender.com address.
+      # After switching killarary.com: add NEXT_PUBLIC_SITE_URL=https://killarary.com and rebuild.
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false          # https://<project-ref>.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false          # server only
+      - key: RATE_LIMIT_SALT
+        generateValue: true

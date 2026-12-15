@@ -32,7 +32,12 @@ sign-in under **Admin → Security** after the first login.
 | `RATE_LIMIT_SALT` | hashes visitor IPs for rate limits (required in production) |
 | `RESEND_API_KEY`, `CONTACT_NOTIFY_TO`, `CONTACT_NOTIFY_FROM` | optional e-mail on new enquiries |
 
-## Deploy (Vercel + hosted Supabase)
+## Deploy
+
+**Free launch (Render + Supabase, $0/month):** follow [docs/GO-LIVE.md](docs/GO-LIVE.md) — `render.yaml`
+blueprint, browser-only Supabase setup, keep-warm schedule and the trade-offs of the free plans.
+
+**Alternative: Vercel + hosted Supabase** (Vercel's free plan is for non-commercial use only):
 
 1. Create a Supabase project; run `npx supabase link` then `npx supabase db push` (migrations), and
    optionally run `supabase/seed.sql` once for the initial artworks and texts.

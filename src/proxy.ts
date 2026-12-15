@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { artworks as seedArtworks } from "@/content/seed-content";
 
 /**
  * Public URLs:  /             /galerija/[slug]   /par-mani   /zurnals/[slug]     (LV, default)
@@ -23,7 +24,7 @@ const slugCache: Partial<Record<SlugKind, { at: number; slugs: Set<string> }>> =
 function supabaseRest() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return null; // demo mode (seed content): the page decides
+  if (!url || !key) return null; // demo mode: checked against the built-in content instead
   return async (query: string): Promise<{ slug: string }[] | null> => {
     try {
       const res = await fetch(`${url}/rest/v1/${query}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(1500) });
@@ -39,7 +40,8 @@ const TABLE: Record<SlugKind, string> = { gallery: "artworks?select=slug&status=
 /** true / false, or null when it can't be decided here (then the page handles it). */
 async function slugExists(kind: SlugKind, slug: string): Promise<boolean | null> {
   const rest = supabaseRest();
-  if (!rest) return null;
+  // Demo mode (no Supabase): the built-in content is all there is, and it has no journal posts.
+  if (!rest) return kind === "gallery" ? seedArtworks.some((a) => a.slug === slug) : false;
   const hit = slugCache[kind];
   if (hit && Date.now() - hit.at < SLUG_TTL && hit.slugs.has(slug)) return true; // fast path
   if (!hit || Date.now() - hit.at >= SLUG_TTL) {

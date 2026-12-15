@@ -4,6 +4,7 @@ import { visible } from "./helpers";
 test("filters update the URL and the list", async ({ page }) => {
   await page.goto("/galerija?skats=grid");
   const items = visible(page, "main ul li a[href*='/galerija/']");
+  await expect(items.first()).toBeVisible(); // the grid streams in after the shell
   const all = await items.count();
   expect(all).toBeGreaterThan(5);
   await page.getByRole("button", { name: "Auto", exact: true }).click();
