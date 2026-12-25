@@ -1,22 +1,18 @@
 /**
- * Public, cached read model. Every function here is safe for `use cache`:
- * it uses the cookie-less anon client, so RLS guarantees only published content is returned.
- * Admin mutations call revalidateTag()/updateTag() with the tags below.
+ * Read model for the static build. All content lives in the repository:
+ *   src/content/seed-content.ts   artworks, categories, collections, texts, services
+ *   src/content/image-manifest.json  image sizes (rebuilt by `npm run images`)
+ *   content/journal/*.md          journal posts (see content/journal/README.md)
+ * Editing any of these and pushing to GitHub rebuilds the site; there is no database.
  */
-import { cacheLife, cacheTag } from "next/cache";
-import { publicClient } from "@/lib/supabase/public";
+import "server-only";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
 import type { Localized } from "@/lib/i18n/config";
 import type { MediaImage } from "@/lib/media";
 import * as seed from "@/content/seed-content";
 import manifest from "@/content/image-manifest.json";
-
-export const TAGS = {
-  artworks: "artworks",
-  posts: "posts",
-  settings: "settings",
-  taxonomy: "taxonomy",
-  translations: "translations",
-} as const;
+import { markdownToHtml } from "@/lib/markdown";
 
 export type Category = { id: string; slug: string; name: Localized };
 export type Collection = { id: string; slug: string; name: Localized; description: Localized };
@@ -67,82 +63,7 @@ export type Post = PostSummary & {
 export type Service = { slug: string; title: Localized; detail: Localized };
 export type SiteSettings = Omit<seed.SiteSettings, "services">;
 
-// ───────────────────────── row mapping ─────────────────────────
-
-/* eslint-disable @typescript-eslint/no-explicit-any */
-function mapMedia(m: any): MediaImage {
-  return {
-    id: m.id,
-    bucket: m.bucket,
-    path: m.path,
-    width: m.width,
-    height: m.height,
-    color: m.color,
-    blur: m.blur,
-    widths: m.widths ?? [],
-    alt: m.alt ?? {},
-  };
-}
-
-const ARTWORK_SELECT = `
-  id, slug, title, caption, description, story, process, location, medium, year, dimensions,
-  availability, price_cents, currency, price_note, featured, seo_title, seo_description, updated_at,
-  category:categories(id, slug, name),
-  images:artwork_images(sort_order, media:media_assets(*)),
-  collections:artwork_collections(collection:collections(slug))
-`;
-
-function mapArtwork(r: any): Artwork {
-  return {
-    id: r.id,
-    slug: r.slug,
-    title: r.title,
-    caption: r.caption,
-    description: r.description,
-    story: r.story,
-    process: r.process,
-    location: r.location,
-    medium: r.medium,
-    year: r.year,
-    dimensions: r.dimensions,
-    availability: r.availability,
-    priceCents: r.price_cents,
-    currency: r.currency,
-    priceNote: r.price_note,
-    featured: r.featured,
-    category: r.category ?? null,
-    collections: (r.collections ?? []).map((c: any) => c.collection?.slug).filter(Boolean),
-    images: (r.images ?? [])
-      .sort((a: any, b: any) => a.sort_order - b.sort_order)
-      .map((i: any) => mapMedia(i.media)),
-    seoTitle: r.seo_title ?? {},
-    seoDescription: r.seo_description ?? {},
-    updatedAt: r.updated_at,
-  };
-}
-
-const POST_SUMMARY_SELECT = `
-  id, slug, title, excerpt, published_at,
-  cover:media_assets(*),
-  category:categories(id, slug, name),
-  tags:post_tags(tag:tags(slug, name))
-`;
-
-function mapPostSummary(r: any): PostSummary {
-  return {
-    id: r.id,
-    slug: r.slug,
-    title: r.title,
-    excerpt: r.excerpt,
-    cover: r.cover ? mapMedia(r.cover) : null,
-    publishedAt: r.published_at,
-    category: r.category ?? null,
-    tags: (r.tags ?? []).map((t: any) => t.tag).filter(Boolean),
-  };
-}
-/* eslint-enable @typescript-eslint/no-explicit-any */
-
-// ───────────────────────── seed fallback (no Supabase configured) ─────────────────────────
+// ───────────────────────── artworks ─────────────────────────
 
 const seedCategories: Category[] = seed.categories.map((c) => ({ id: c.slug, slug: c.slug, name: c.name }));
 
@@ -191,155 +112,117 @@ function seedArtworks(): Artwork[] {
 
 // ───────────────────────── queries ─────────────────────────
 
+const ARTWORKS = seedArtworks();
+
 export async function getArtworks(): Promise<Artwork[]> {
-  "use cache";
-  cacheTag(TAGS.artworks);
-  cacheLife("days");
-  const db = publicClient();
-  if (!db) return seedArtworks();
-  const { data, error } = await db
-    .from("artworks")
-    .select(ARTWORK_SELECT)
-    .eq("status", "published")
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: false });
-  if (error) throw new Error(`getArtworks: ${error.message}`);
-  return (data ?? []).map(mapArtwork);
+  return ARTWORKS;
 }
 
 export async function getArtwork(slug: string): Promise<Artwork | null> {
-  const all = await getArtworks();
-  return all.find((a) => a.slug === slug) ?? null;
+  return ARTWORKS.find((a) => a.slug === slug) ?? null;
 }
 
 export async function getCategories(): Promise<Category[]> {
-  "use cache";
-  cacheTag(TAGS.taxonomy);
-  cacheLife("days");
-  const db = publicClient();
-  if (!db) return seedCategories;
-  const { data, error } = await db.from("categories").select("id, slug, name").order("sort_order");
-  if (error) throw new Error(`getCategories: ${error.message}`);
-  return data ?? [];
+  return seedCategories;
 }
 
 export async function getCollections(): Promise<Collection[]> {
-  "use cache";
-  cacheTag(TAGS.taxonomy);
-  cacheLife("days");
-  const db = publicClient();
-  if (!db) return seed.collections.map((c) => ({ id: c.slug, slug: c.slug, name: c.name, description: c.description }));
-  const { data, error } = await db
-    .from("collections")
-    .select("id, slug, name, description")
-    .eq("status", "published")
-    .order("sort_order");
-  if (error) throw new Error(`getCollections: ${error.message}`);
-  return data ?? [];
+  return seed.collections.map((c) => ({ id: c.slug, slug: c.slug, name: c.name, description: c.description }));
 }
 
 export async function getServices(): Promise<Service[]> {
-  "use cache";
-  cacheTag(TAGS.settings);
-  cacheLife("days");
-  const db = publicClient();
-  if (!db) return seed.siteSettings.services;
-  const { data, error } = await db.from("services").select("slug, title, detail").eq("status", "published").order("sort_order");
-  if (error) throw new Error(`getServices: ${error.message}`);
-  return data ?? [];
+  return seed.siteSettings.services;
 }
-
-const camel = (k: string) => k.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
 
 export async function getSettings(): Promise<SiteSettings> {
-  "use cache";
-  cacheTag(TAGS.settings);
-  cacheLife("days");
-  const { services: _s, ...defaults } = seed.siteSettings;
+  const { services: _s, ...settings } = seed.siteSettings;
   void _s;
-  const db = publicClient();
-  if (!db) return defaults;
-  const { data, error } = await db.from("site_settings").select("key, value");
-  if (error) throw new Error(`getSettings: ${error.message}`);
-  const merged: Record<string, unknown> = { ...defaults };
-  for (const row of data ?? []) merged[camel(row.key)] = row.value;
-  return merged as SiteSettings;
+  return settings;
 }
 
-/** UI string overrides managed in /admin/translations. */
+/** UI string overrides: none in the static build (edit src/lib/i18n/dictionary.ts instead). */
 export async function getTranslationOverrides(): Promise<Record<string, Localized>> {
-  "use cache";
-  cacheTag(TAGS.translations);
-  cacheLife("days");
-  const db = publicClient();
-  if (!db) return {};
-  const { data, error } = await db.from("translations").select("key, locale, value");
-  if (error) throw new Error(`getTranslationOverrides: ${error.message}`);
-  const out: Record<string, Localized> = {};
-  for (const r of data ?? []) (out[r.key] ??= {})[r.locale as "lv" | "en"] = r.value;
-  return out;
+  return {};
 }
 
-/**
- * Posts. Scheduled posts become visible through RLS as soon as their time passes,
- * so this cache is short-lived ("minutes") to pick them up without a cron job.
- */
+// ───────────────────────── journal (Markdown files) ─────────────────────────
+
+const JOURNAL_DIR = path.join(process.cwd(), "content", "journal");
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+type Front = Record<string, string>;
+
+function parseFront(raw: string): { front: Front; body: string } {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) return { front: {}, body: raw };
+  const front: Front = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = line.match(/^([a-zA-Z_]+):\s*(.*?)\s*(?:#.*)?$/);
+    if (kv) front[kv[1]] = kv[2].replace(/^["']|["']$/g, "");
+  }
+  return { front, body: m[2] };
+}
+
+let postsPromise: Promise<Post[]> | null = null;
+
+async function loadPosts(): Promise<Post[]> {
+  let files: string[] = [];
+  try {
+    files = await readdir(JOURNAL_DIR);
+  } catch {
+    return [];
+  }
+  const bySlug = new Map<string, Partial<Record<"lv" | "en", { front: Front; body: string }>>>();
+  for (const file of files) {
+    const m = file.match(/^(.+)\.(lv|en)\.md$/);
+    if (!m || !SLUG.test(m[1])) continue;
+    const entry = bySlug.get(m[1]) ?? {};
+    entry[m[2] as "lv" | "en"] = parseFront(await readFile(path.join(JOURNAL_DIR, file), "utf8"));
+    bySlug.set(m[1], entry);
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const posts: Post[] = [];
+  for (const [slug, langs] of bySlug) {
+    const any = (langs.lv ?? langs.en)!;
+    const date = (langs.lv?.front.date || langs.en?.front.date || "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > today) continue; // undated or scheduled
+    const field = (k: string): Localized => ({ lv: langs.lv?.front[k] || undefined, en: langs.en?.front[k] || undefined });
+    const cover = any.front.cover ? (ARTWORKS.find((a) => a.slug === any.front.cover)?.images[0] ?? null) : null;
+    posts.push({
+      id: slug,
+      slug,
+      title: field("title"),
+      excerpt: field("excerpt"),
+      cover,
+      publishedAt: `${date}T09:00:00.000Z`,
+      category: null,
+      tags: [],
+      contentHtml: { lv: langs.lv ? markdownToHtml(langs.lv.body) : undefined, en: langs.en ? markdownToHtml(langs.en.body) : undefined },
+      seoTitle: {},
+      seoDescription: {},
+      artworkSlugs: (any.front.artworks ?? "").split(",").map((x) => x.trim()).filter(Boolean),
+      updatedAt: `${date}T09:00:00.000Z`,
+    });
+  }
+  return posts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+function allPosts() {
+  return (postsPromise ??= loadPosts());
+}
+
 export async function getPosts(): Promise<PostSummary[]> {
-  "use cache";
-  cacheTag(TAGS.posts);
-  cacheLife("minutes");
-  const db = publicClient();
-  if (!db) return [];
-  const { data, error } = await db
-    .from("blog_posts")
-    .select(POST_SUMMARY_SELECT)
-    .in("status", ["published", "scheduled"]) // RLS hides future-dated posts
-    .order("published_at", { ascending: false });
-  if (error) throw new Error(`getPosts: ${error.message}`);
-  return (data ?? []).map(mapPostSummary);
+  return allPosts();
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
-  "use cache";
-  cacheTag(TAGS.posts, `post:${slug}`);
-  cacheLife("minutes");
-  const db = publicClient();
-  if (!db) return null;
-  const { data, error } = await db
-    .from("blog_posts")
-    .select(`${POST_SUMMARY_SELECT}, content_html, seo_title, seo_description, updated_at, artworks:blog_post_artworks(artwork:artworks(slug))`)
-    .eq("slug", slug)
-    .maybeSingle();
-  if (error) throw new Error(`getPost: ${error.message}`);
-  if (!data) return null;
-  return {
-    ...mapPostSummary(data),
-    contentHtml: data.content_html ?? {},
-    seoTitle: data.seo_title ?? {},
-    seoDescription: data.seo_description ?? {},
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    artworkSlugs: (data.artworks ?? []).map((a: any) => a.artwork?.slug).filter(Boolean),
-    updatedAt: data.updated_at,
-  };
+  return (await allPosts()).find((p) => p.slug === slug) ?? null;
 }
 
 export async function getPostsForArtwork(artworkId: string): Promise<PostSummary[]> {
-  "use cache";
-  cacheTag(TAGS.posts);
-  cacheLife("minutes");
-  const db = publicClient();
-  if (!db) return [];
-  const { data, error } = await db
-    .from("blog_post_artworks")
-    .select(`post:blog_posts(${POST_SUMMARY_SELECT})`)
-    .eq("artwork_id", artworkId);
-  if (error) throw new Error(`getPostsForArtwork: ${error.message}`);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return (data ?? []).map((r: any) => r.post).filter(Boolean).map(mapPostSummary);
+  return (await allPosts()).filter((p) => p.artworkSlugs.includes(artworkId));
 }
 
 export async function getYear(): Promise<number> {
-  "use cache";
-  cacheLife("days");
   return new Date().getFullYear();
 }

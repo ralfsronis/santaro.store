@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { getArtworks, getPosts } from "@/lib/data/public";
 import { env } from "@/lib/env";

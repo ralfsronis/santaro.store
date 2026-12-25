@@ -26,9 +26,6 @@ export async function SiteFooter({ locale, tone = "soot" }: { locale: Locale; to
               {d["nav.journal"]}
             </Link>
           )}
-          <Link href={`${href(locale, "about")}#commission`} className="hover:text-spray">
-            {d["nav.contact"]}
-          </Link>
           <a href={s.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-spray">
             Instagram ↗
           </a>

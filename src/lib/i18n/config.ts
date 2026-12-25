@@ -1,7 +1,6 @@
 export const locales = ["lv", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "lv";
-export const LOCALE_COOKIE = "kr-locale";
 
 export type Localized = Partial<Record<Locale, string>>;
 

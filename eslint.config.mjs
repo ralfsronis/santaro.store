@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
   {
     // react-three-fiber: three.js objects (camera, textures, renderer) are mutable by design and
     // are meant to be updated in place inside useFrame/effects, outside React's render data.
-    files: ["src/components/stage/Scene.tsx"],
+    files: ["src/components/home/LensScene.tsx"],
     rules: { "react-hooks/immutability": "off" },
   },
   // Override default ignores of eslint-config-next.

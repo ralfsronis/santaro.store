@@ -10,6 +10,8 @@ test.describe("routing & i18n", () => {
     ["/en/gallery", /Gallery/],
     ["/en/about", null],
     ["/en/journal", /Journal/],
+    ["/galerija/blue-bull", null],
+    ["/en/gallery/blue-bull", null],
   ] as const) {
     test(`direct URL ${path} renders`, async ({ page }) => {
       const res = await page.goto(path);
@@ -20,17 +22,16 @@ test.describe("routing & i18n", () => {
     });
   }
 
-  test("unknown page is a 404", async ({ page }) => {
-    const res = await page.goto("/nav-tadas-lapas");
-    expect(res?.status()).toBe(404);
+  test("unknown page and unknown artwork are 404", async ({ page }) => {
+    expect((await page.goto("/nav-tadas-lapas"))?.status()).toBe(404);
+    expect((await page.goto("/galerija/nav-tada-darba"))?.status()).toBe(404);
   });
 
-  test("language switch keeps the section and is remembered", async ({ page, context }) => {
+  test("language switch keeps the section", async ({ page }) => {
     await page.goto("/galerija");
     await page.getByRole("link", { name: /Valoda|Language/ }).first().click();
-    await expect(page).toHaveURL(/\/en\/gallery$/);
-    const cookies = await context.cookies();
-    expect(cookies.find((c) => c.name.includes("locale"))?.value).toBe("en");
+    await expect(page).toHaveURL(/\/en\/gallery\/?$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 
   test("hreflang alternates are present", async ({ page }) => {
@@ -42,21 +43,29 @@ test.describe("routing & i18n", () => {
 });
 
 test.describe("home", () => {
-  test("cherry links lead to sections and back returns home", async ({ page }) => {
-    test.slow(); // software WebGL in CI makes the camera transition slow
+  test("lens hero: dive reveals the wall and the way on, back returns", async ({ page }) => {
+    test.slow(); // software WebGL in CI is slow
     await page.goto("/");
-    const nav = page.getByRole("navigation", { name: "Galvenās sadaļas" });
-    // the labels follow the bobbing cherries every frame, so activate them like a keyboard user
-    const open = async (name: RegExp) => {
-      await nav.getByRole("link", { name }).focus();
-      await page.keyboard.press("Enter");
-    };
-    await open(/Galerija/);
-    await expect(page).toHaveURL(/\/galerija$/, { timeout: 15_000 });
-    await page.goBack();
-    await expect(page).toHaveURL(/\/$/);
-    await open(/Par mani/);
-    await expect(page).toHaveURL(/\/par-mani$/, { timeout: 15_000 });
+    await expect(page.getByRole("heading", { level: 1, name: "Killa Rary" })).toBeAttached();
+    await page.getByRole("button", { name: /Ienirt/ }).click();
+    const gallery = page.getByRole("link", { name: /^Galerija/ }).last();
+    await expect(gallery).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("Tagad redzi.")).toBeVisible();
+    await page.getByRole("button", { name: "Atpakaļ pie ķirša" }).click();
+    await expect(page.getByRole("button", { name: /Ienirt/ })).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: /Ienirt/ }).click();
+    await page.getByRole("link", { name: /^Galerija/ }).last().click();
+    await expect(page).toHaveURL(/\/galerija\/?$/, { timeout: 15_000 });
+  });
+
+  test("world picker swaps what the lens shows", async ({ page }) => {
+    await page.goto("/en");
+    const radios = page.getByRole("radio");
+    await expect(radios).toHaveCount(3);
+    await expect(radios.first()).toBeChecked();
+    await page.locator("label[title]").nth(1).click();
+    await expect(radios.nth(1)).toBeChecked();
+    await expect(page.getByRole("group")).toContainText("BMW E30");
   });
 
   test("skip link and menu are keyboard reachable", async ({ page, isMobile }) => {

@@ -202,3 +202,26 @@ body { min-height: 100dvh; }
 .prose-journal iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 12px; }
 .prose-journal hr { border: 0; height: 2px; background: var(--color-paper-3); margin-block: 2.4em; }
 .prose-journal code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-paper-2); padding: 0.1em 0.35em; border-radius: 4px; }
+
+/* ───────── Home: lens hero ───────── */
+@property --lr { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.lens-hero { --lens-r: clamp(96px, 15vw, 220px); }
+@media (orientation: portrait) { .lens-hero { --lens-r: clamp(96px, 31vw, 200px); } }
+@media (hover: none) and (min-height: 480px) { .lens-hero { touch-action: none; } }
+/* the painted wall seen through a round lens (no WebGL, and before the canvas is painted) */
+.lens-mask, .lens-world {
+  --lr: var(--lens-r);
+  -webkit-mask: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 calc(100% - 1.5px), transparent 100%);
+  mask: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 calc(100% - 1.5px), transparent 100%);
+  transition: --lr 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.4s ease;
+}
+.lens-world[data-mode="full"] { --lr: 160vmax; }
+.lens-world[data-mode="hidden"] { opacity: 0; }
+.lens-line { transition: transform 0.6s var(--ease-out), opacity 0.45s ease; }
+@keyframes lens-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+.fade-in { animation: lens-in 0.5s var(--ease-out) both; }
+html:not(.js) .needs-js { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lens-mask, .lens-world, .lens-line { transition: none; }
+  .fade-in { animation: none; }
+}

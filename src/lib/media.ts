@@ -14,8 +14,7 @@ export type MediaImage = {
 };
 
 function base(img: Pick<MediaImage, "bucket" | "path">) {
-  if (img.bucket === "static") return img.path;
-  return `${env.supabaseUrl}/storage/v1/object/public/media/${img.path}`;
+  return img.path; // every image ships with the site (public/art), see `npm run images`
 }
 
 export function srcSet(img: MediaImage, format: "avif" | "webp") {

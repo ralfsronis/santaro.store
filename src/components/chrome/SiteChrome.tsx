@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { href, LOCALE_COOKIE, switchLocalePath, type Locale } from "@/lib/i18n/config";
+import { href, switchLocalePath, type Locale } from "@/lib/i18n/config";
 import type { Dict } from "@/lib/i18n/dictionary";
 import { play, setSound, soundSnapshot, subscribeSound } from "@/lib/sound";
 
 type Props = {
   locale: Locale;
-  dict: Pick<Dict, "nav.home" | "nav.about" | "nav.gallery" | "nav.journal" | "nav.contact" | "nav.menu" | "nav.close" | "nav.language" | "sound.on" | "sound.off">;
+  dict: Pick<Dict, "nav.home" | "nav.about" | "nav.gallery" | "nav.journal" | "nav.menu" | "nav.close" | "nav.language" | "sound.on" | "sound.off">;
   instagramUrl: string;
   handle: string;
   artistName: string;
@@ -93,7 +93,6 @@ export function SiteChrome({ locale, dict, instagramUrl, handle, artistName, sho
     { href: href(locale, "about"), label: dict["nav.about"] },
     { href: href(locale, "gallery"), label: dict["nav.gallery"] },
     ...(showJournal ? [{ href: href(locale, "journal"), label: dict["nav.journal"] }] : []),
-    { href: `${href(locale, "about")}#commission`, label: dict["nav.contact"] },
   ];
 
   const other: Locale = locale === "lv" ? "en" : "lv";
@@ -126,9 +125,6 @@ export function SiteChrome({ locale, dict, instagramUrl, handle, artistName, sho
             href={switchHref}
             hrefLang={other}
             lang={other}
-            onClick={() => {
-              document.cookie = `${LOCALE_COOKIE}=${other}; path=/; max-age=31536000; samesite=lax`;
-            }}
             className="meta group relative flex h-11 items-center rounded-full px-3"
             aria-label={`${dict["nav.language"]}: ${other === "lv" ? "Latviešu" : "English"}`}
           >
@@ -214,7 +210,7 @@ export function SiteChrome({ locale, dict, instagramUrl, handle, artistName, sho
         type="button"
         onClick={() => setSound(!sound)}
         aria-pressed={sound}
-        className={`chrome meta fixed bottom-4 left-4 z-[60] flex h-11 items-center gap-2 rounded-full px-3 sm:left-6 text-soot ${onHome ? "" : "bg-paper/90 shadow-[0_1px_0_rgb(23_21_18/0.08)] backdrop-blur-md"} ${onHome ? "" : "hidden md:flex"}`}
+        className={`chrome meta fixed bottom-4 left-4 z-[60] flex h-11 items-center gap-2 rounded-full px-3 sm:left-6 text-soot bg-paper/90 shadow-[0_1px_0_rgb(23_21_18/0.08)] backdrop-blur-md ${onHome ? "hidden" : "hidden md:flex"}`}
       >
         <span aria-hidden className="flex h-4 items-end gap-[3px]">
           {[0, 1, 2, 3].map((i) => (
@@ -233,17 +229,6 @@ export function SiteChrome({ locale, dict, instagramUrl, handle, artistName, sho
         <style>{`@keyframes eq { from { height: 3px } to { height: 16px } }`}</style>
       </button>
 
-      {/* bottom-right: social / copyright (home only — other pages have a footer) */}
-      {onHome && (
-        <a
-          href={instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="meta fixed bottom-4 right-4 z-[60] hidden h-11 items-center rounded-full px-3 sm:right-6 sm:flex"
-        >
-          @{handle} · © {year}
-        </a>
-      )}
     </>
   );
 }

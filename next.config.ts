@@ -1,21 +1,16 @@
 import type { NextConfig } from "next";
 
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), accelerometer=(self), gyroscope=(self)" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-];
-
+/**
+ * Fully static site (`out/`), hosted on Cloudflare. No server, no database:
+ * content lives in the repository and every push rebuilds the site.
+ * Response headers (security, caching) are in public/_headers — `headers()` doesn't apply to exports.
+ */
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
   poweredByHeader: false,
   experimental: {
     globalNotFound: true,
-    serverActions: { bodySizeLimit: "26mb" },
-    optimizePackageImports: ["three", "@react-three/drei", "gsap"],
+    optimizePackageImports: ["three"],
   },
   turbopack: {
     rules: {
@@ -26,21 +21,6 @@ const nextConfig: NextConfig = {
     },
   },
   images: { unoptimized: true },
-  async headers() {
-    return [
-      { source: "/:path*", headers: securityHeaders },
-      {
-        source: "/:dir(art|fonts|textures|stage|brand)/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-    ];
-  },
-  async redirects() {
-    // Old single-page anchors on killarary.com → new pages (anchors are client-side, so map the bare paths people shared)
-    return [
-      { source: "/index.html", destination: "/", permanent: true },
-    ];
-  },
 };
 
 export default nextConfig;
